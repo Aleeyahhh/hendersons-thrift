@@ -1,0 +1,17 @@
+<%- include('partials/head', { title: 'Sign in' }) %>
+<section class="band pic-bg soft bg-halftone-flowers"><div class="wrap">
+  <div class="auth">
+    <div class="art pic-bg bg-glitter-bubbles"><span class="logo">Henderson's</span></div>
+    <form class="formside form" method="post" action="/login" novalidate data-validate>
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <div><h1>Welcome back</h1><p class="muted">Sign in to see your orders and favourites.</p></div>
+      <% if (error) { %><div class="flash" style="padding:0;margin:0"><div class="err"><%= error %></div></div><% } %>
+      <label class="field" for="email">Email<input class="in" id="email" name="email" type="email" required autocomplete="email" maxlength="120" value="<%= v.email || '' %>"></label>
+      <label class="field" for="password">Password<input class="in" id="password" name="password" type="password" required autocomplete="current-password" maxlength="72"></label>
+      <button class="btn pink full">Sign in</button>
+      <p class="small">New here? <a href="/register">Create an account</a></p>
+      <p class="hint">Demo logins: demo@hendersons.test / Demo@1234 · admin@hendersons.test / Admin@123</p>
+    </form>
+  </div>
+</div></section>
+<%- include('partials/foot') %>

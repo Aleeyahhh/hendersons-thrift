@@ -1,0 +1,37 @@
+<%- include('partials/head') %>
+<section class="hero pic-bg bg-glitter-bubbles">
+  <h1>Henderson's</h1>
+  <p class="tagline">Dreamy 90s and Y2K thrift, one of one, from Lagos</p>
+  <div class="cta"><a class="btn" href="/shop">Shop the rail</a><a class="btn ghost" href="/shop?cat=sets">Full sets</a></div>
+  <div class="fan">
+    <% featured.slice(0,3).forEach(p => { %><a href="/product/<%= p.slug %>" aria-label="<%= p.name %>"><img src="<%= p.image %>" alt="<%= p.name %>"></a><% }) %>
+  </div>
+</section>
+
+<section class="band rail pic-bg soft bg-halftone-flowers"><div class="wrap">
+  <div class="head"><h2>New on the rail</h2><a class="btn ghost sm" href="/shop">See all <%= total %> looks</a></div>
+  <div class="grid"><% fresh.forEach(p => { %><%- include('partials/card', { p }) %><% }) %></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="head c"><h2>Float through the rails</h2></div>
+  <div class="cats">
+    <% categories.forEach(c => { %><a class="cat bg-<%= c.colour %>" href="/shop?cat=<%= c.slug %>"><span><b><%= c.name %></b><span><%= counts[c.id] || 0 %> pieces</span></span></a><% }) %>
+  </div>
+</div></section>
+
+<section class="band pic-bg soft bg-hero-bubbles"><div class="wrap">
+  <div class="head c"><h2>Picked for you</h2><p class="pill">Our favourite looks this week</p></div>
+  <div class="grid"><% featured.forEach(p => { %><%- include('partials/card', { p }) %><% }) %></div>
+</div></section>
+
+<section class="band"><div class="wrap about">
+  <div class="pics"><% featured.slice(3,5).forEach(p => { %><img src="<%= p.image %>" alt="<%= p.name %>"><% }) %></div>
+  <div class="txt">
+    <h2>Every piece, honestly graded</h2>
+    <p><b>A</b> is like new. <b>B</b> is gently loved, maybe a faint fade or a neat repair. <b>C</b> is a character piece, priced to match.</p>
+    <p>Not quite right? Bring it back within 14 days for store credit.</p>
+    <a class="btn" href="<%= user ? '/shop' : '/register' %>"><%= user ? 'Start browsing' : 'Create an account' %></a>
+  </div>
+</div></section>
+<%- include('partials/foot') %>

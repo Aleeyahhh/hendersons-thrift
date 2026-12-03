@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf" content="<%= csrf %>">
+<title><%= typeof title !== 'undefined' ? title + " · Henderson's Thrift" : "Henderson's Thrift" %></title>
+<link rel="preload" href="/fonts/cherry-bomb-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="icon" href="/img/favicon.svg">
+</head>
+<body>
+<header class="top"><div class="wrap"><div class="topin">
+  <a class="logo" href="/" aria-label="Henderson's Thrift home">Henderson's</a>
+  <nav class="links" id="links" aria-label="Main">
+    <a href="/shop" class="<%= path==='/shop'?'on':'' %>">Shop</a>
+    <% if (!user || user.role!=='admin') categories.slice(0,3).forEach(c => { %><a href="/shop?cat=<%= c.slug %>"><%= c.name %></a><% }) %>
+    <% if (user && user.role==='admin') { %><a href="/admin" class="<%= path.startsWith('/admin')?'on':'' %>">Admin</a><% } %>
+    <% if (user) { %><a href="/account">Account</a><% } else { %><a href="/login">Sign in</a><% } %>
+  </nav>
+  <div class="icons">
+    <a class="ib hide-s" href="/shop" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
+    <a class="ib" href="<%= user ? '/account?tab=wishlist' : '/login' %>" aria-label="Favourites"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3.2 4.5 6.8 4.5c2 0 3.4 1.1 5.2 3 1.8-1.9 3.2-3 5.2-3 3.6 0 5.6 3.7 4 6.9C19 15.6 12 20 12 20z"/></svg></a>
+    <a class="bagpill" id="bagIcon" href="/cart" aria-label="Bag, <%= cartCount %> items"><span class="bl">Bag</span><span class="badge" id="bagCount" data-n="<%= cartCount %>"><%= cartCount %></span></a>
+    <button class="ib menu" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></div></header>
+<% if (flash) { %><div class="flash" id="flash" role="status"><div class="<%= flash.type %>"><%= flash.msg %></div></div><% } %>
