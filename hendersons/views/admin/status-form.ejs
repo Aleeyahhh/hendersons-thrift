@@ -1,5 +1,0 @@
-<form method="post" action="/admin/orders/<%= o.id %>/status" class="inline">
-  <input type="hidden" name="_csrf" value="<%= csrf %>">
-  <select name="status" aria-label="Status for <%= o.ref %>" data-autosubmit><% STATUSES.forEach(s => { %><option <%= s===o.status?'selected':'' %>><%= s %></option><% }) %></select>
-  <noscript><button class="btn sm">Save</button></noscript>
-</form>

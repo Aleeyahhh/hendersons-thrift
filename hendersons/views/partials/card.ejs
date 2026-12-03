@@ -1,9 +1,0 @@
-<% const fav = favs.includes(p.id); const sold = p.stock === 0; %>
-<article class="card<%= sold ? ' sold' : '' %>">
-  <a class="ph" href="/product/<%= p.slug %>"><img src="<%= p.image %>" alt="<%= p.name %>, styled flat-lay" loading="lazy"></a>
-  <button class="heart<%= fav ? ' on' : '' %>" data-fav="<%= p.id %>" aria-pressed="<%= fav %>" aria-label="Save <%= p.name %>"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3.2 4.5 6.8 4.5c2 0 3.4 1.1 5.2 3 1.8-1.9 3.2-3 5.2-3 3.6 0 5.6 3.7 4 6.9C19 15.6 12 20 12 20z"/></svg></button>
-  <div class="info">
-    <div class="row"><h3><a href="/product/<%= p.slug %>"><%= p.name %></a></h3><span class="price"><%= money(p.price) %></span></div>
-    <div class="row"><span class="muted small"><%= p.decade %> · Grade <%= p.grade %></span><% if (sold) { %><span class="tag out">Sold out</span><% } else if (p.stock === 1) { %><span class="tag low">One of one</span><% } else { %><span class="tag"><%= p.stock %> left</span><% } %></div>
-  </div>
-</article>

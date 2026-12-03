@@ -1,5 +1,0 @@
-<div class="sum"><span>Subtotal</span><span><%= money(t.subtotal) %></span></div>
-<% if (t.discount) { %><div class="sum"><span>Promo <%= t.promo.code %> (<%= t.promo.percent %>%)</span><span>−<%= money(t.discount) %></span></div><% } %>
-<div class="sum"><span>Delivery</span><span><%= t.delivery ? money(t.delivery) : 'Free' %></span></div>
-<div class="sum"><span>VAT (7.5%)</span><span><%= money(t.vat) %></span></div>
-<div class="sum tot"><span>Total</span><span><%= money(t.total) %></span></div>
