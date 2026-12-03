@@ -1,0 +1,42 @@
+<%- include('partials/head', { title: 'My account' }) %>
+<%- include('partials/pagehead', { bg: 'glitter-bubbles', heading: 'Hi, ' + user.name.split(' ')[0], sub: user.email + (user.role==='admin' ? ' · Admin' : '') }) %>
+<section class="band"><div class="wrap">
+  <div class="head">
+    <div></div>
+    <form method="post" action="/logout"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn ghost sm">Sign out</button></form>
+  </div>
+  <nav class="tabs">
+    <a class="chip <%= tab==='orders'?'on':'' %>" href="/account">Orders (<%= orders.length %>)</a>
+    <a class="chip <%= tab==='wishlist'?'on':'' %>" href="/account?tab=wishlist">Favourites (<%= wish.length %>)</a>
+    <a class="chip <%= tab==='profile'?'on':'' %>" href="/account?tab=profile">Profile</a>
+  </nav>
+  <% if (tab==='wishlist') { %>
+    <% if (wish.length) { %><div class="grid"><% wish.forEach(p => { %><%- include('partials/card', { p, favs: wish.map(w=>w.id) }) %><% }) %></div>
+    <% } else { %><div class="empty"><h3>No favourites yet</h3><p class="muted">Tap the heart on any piece to save it here.</p><a class="btn pink" href="/shop">Find something</a></div><% } %>
+  <% } else if (tab==='profile') { %>
+    <div class="g2" style="align-items:start">
+      <form class="panel form" method="post" action="/account/profile">
+        <input type="hidden" name="_csrf" value="<%= csrf %>"><h3>Your details</h3>
+        <label class="field" for="name">Name<input class="in" id="name" name="name" required maxlength="80" value="<%= user.name %>"></label>
+        <label class="field" for="phone">Phone<input class="in" id="phone" name="phone" type="tel" maxlength="20" value="<%= user.phone %>"></label>
+        <label class="field" for="address">Address<input class="in" id="address" name="address" maxlength="200" value="<%= user.address %>"></label>
+        <label class="field" for="city">City or state<input class="in" id="city" name="city" maxlength="80" value="<%= user.city %>"></label>
+        <button class="btn">Save details</button>
+      </form>
+      <form class="panel form" method="post" action="/account/password">
+        <input type="hidden" name="_csrf" value="<%= csrf %>"><h3>Change password</h3>
+        <label class="field" for="current">Current password<input class="in" id="current" name="current" type="password" required autocomplete="current-password"></label>
+        <label class="field" for="npw">New password<input class="in" id="npw" name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+        <label class="field" for="cpw">Confirm new password<input class="in" id="cpw" name="confirm" type="password" required autocomplete="new-password"></label>
+        <button class="btn">Update password</button>
+      </form>
+    </div>
+  <% } else { %>
+    <% if (orders.length) { %>
+      <div class="panel scroll"><table class="table stack-t"><thead><tr><th>Order</th><th>Date</th><th>Pieces</th><th>Status</th><th class="r">Total</th></tr></thead><tbody>
+        <% orders.forEach(o => { %><tr><td data-l="Order"><a href="/orders/<%= o.ref %>"><b><%= o.ref %></b></a></td><td data-l="Date"><%= o.created_at.slice(0,10) %></td><td data-l="Pieces"><%= o.pieces %></td><td data-l="Status"><span class="status <%= o.status %>"><%= o.status %></span></td><td data-l="Total" class="r"><%= money(o.total) %></td></tr><% }) %>
+      </tbody></table></div>
+    <% } else { %><div class="empty"><h3>No orders yet</h3><p class="muted">Your first find is waiting on the rail.</p><a class="btn pink" href="/shop">Start shopping</a></div><% } %>
+  <% } %>
+</div></section>
+<%- include('partials/foot') %>

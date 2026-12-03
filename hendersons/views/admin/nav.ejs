@@ -1,0 +1,8 @@
+<section class="adminhead pic-bg bg-glitter-bubbles"><h1><%= heading %></h1></section>
+<nav class="tabs">
+  <a class="chip <%= path==='/admin'||path==='/'?'on':'' %>" href="/admin">Dashboard</a>
+  <a class="chip <%= path.includes('products')?'on':'' %>" href="/admin/products">Products</a>
+  <a class="chip <%= path.includes('categories')?'on':'' %>" href="/admin/categories">Categories</a>
+  <a class="chip <%= path.includes('orders')?'on':'' %>" href="/admin/orders">Orders</a>
+  <a class="chip <%= path.includes('users')?'on':'' %>" href="/admin/users">Users</a>
+</nav>

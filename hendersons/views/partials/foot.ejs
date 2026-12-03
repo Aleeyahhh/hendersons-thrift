@@ -1,0 +1,13 @@
+<footer class="foot pic-bg bg-sparkle-pink">
+  <div class="wrap fcenter">
+    <a class="logo" href="/">Henderson's</a>
+    <p class="pill">Dreamy 90s and Y2K thrift, one of one, from Lagos</p>
+    <nav class="flinks" aria-label="Footer"><a href="/shop">Shop all</a><% categories.forEach(c => { %><a href="/shop?cat=<%= c.slug %>"><%= c.name %></a><% }) %><a href="/cart">Your bag</a><a href="<%= user ? '/account' : '/login' %>">Orders</a></nav>
+    <p class="pill small">14 Admiralty Way, Lekki · Mon to Sat, 10am to 7pm · 0800 000 0000</p>
+    <div class="legal" style="width:100%"><span class="pill">© 2026 Henderson's Thrift</span><span class="pill">Demo store: payments are simulated</span></div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/js/app.js"></script>
+</body>
+</html>
